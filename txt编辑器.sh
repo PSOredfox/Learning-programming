@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+if command -v nano; then
+    echo "资源检验完成"
+    sleep 1
+    clear
+else
+    echo "未安装nano,程序无法运行！请“Ctrl+C”退出程序后手动“pkg install nano”以安装nano"
+    sleep 0.2
+    echo "三秒后程序将自动结束运行"
+    sleep 3
+    exit
+fi  
+
+echo "文件编辑器2.0"
+sleep 0.2
+echo "报错请重启"
+sleep 1
+
+# 输入
+read -p "请输入路径:" ntfs
+cd "$ntfs"
+ls 
+read -p "请输入待执行文件名(目前只支持txt文件）" fat
+sleep 0.3
+clear
+  # 循环 
+while true; do
+    sleep 0.2
+    cd "$ntfs"
+    ls 
+    sleep 0.2
+    echo "[0]以文本文档（.txt）打开（只阅览）"
+    echo "[1]新建与编辑文本文档（.txt）"
+    echo "[2]删除文件"
+   
+    read -p "  " exfat
+    if [[ "$exfat" == "0" ]]; then
+        cat "$fat".txt
+        read -p "延迟清屏输入任意: " dos
+            if [[ "$dos" == "8086" ]]; then
+               clear
+            fi
+
+    elif [[ "$exfat" == "1" ]]; then
+        nano "$fat".txt  
+        sleep 0.2
+        clear
+
+    elif [[ "$exfat" == "2" ]]; then
+        rm "$fat".txt
+        sleep 0.3
+        echo "删除完成"
+        sleep 0.2
+        clear
+    fi  
+done
